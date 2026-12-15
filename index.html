@@ -51,6 +51,14 @@ header b span{color:var(--or)}
 ol{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
 ol li{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
 ol li b{color:var(--or);margin-right:8px}
+.hd{background:#5c1c18;border-block:2px solid var(--red)}
+.hd .in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center}
+.hd .cd{font-family:Anton,Impact,sans-serif;font-size:clamp(72px,10vw,120px);line-height:.9;color:#fff;text-align:center}
+.hd .cd small{display:block;font-family:Inter,sans-serif;font-size:15px;font-weight:800;color:#ffb4a8;margin-top:6px}
+.hd h2{color:#fff}.hd p{color:#ffd8d0}
+.hd .bar{background:#2a0e0c;border-color:#8a2a24}.hd .bar i{background:#fff}
+.dl{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.dl span{background:#2a0e0c;border:1px solid #8a2a24;border-radius:99px;padding:6px 14px;font-size:14px;font-weight:600}
+@media(max-width:600px){.hd .in{grid-template-columns:minmax(0,1fr)}}
 footer{color:var(--dim);font-size:14px;border-top:1px solid var(--line)}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.stats,.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head><body>
@@ -67,6 +75,17 @@ footer{color:var(--dim);font-size:14px;border-top:1px solid var(--line)}
       <p class="sub" style="margin-top:10px" id="gw">5 followers = 25 scrap: a bed for Mr Hale and the start of a barricade.</p>
     </div>
     <div class="stats" id="stats"></div>
+  </div>
+</div></section>
+
+<section class="band hd"><div class="in">
+  <div class="cd" id="hdn">5<small id="hdl">days until the horde</small></div>
+  <div>
+    <h2>A huge horde is coming</h2>
+    <p id="hdt">Hundreds of them are heading for the school. They hit on day 6. We need defences up before then, or the gym falls.</p>
+    <div class="row" style="display:flex;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap"><strong>Camp defence</strong><span id="hdv">0 / 60</span></div>
+    <div class="bar"><i id="hdb" style="width:0%"></i></div>
+    <div class="dl" id="hdd"></div>
   </div>
 </div></section>
 
@@ -91,7 +110,7 @@ footer{color:var(--dim);font-size:14px;border-top:1px solid var(--line)}
 
 <script>
 {
-const D = {"day": 1, "survivors": 4, "followers": 0, "scrap": 0, "food": 6, "beds": 3, "eat": 1, "rules": {"scrap": {"follower": 5, "like": 3, "comment": 5}, "food": {"follower": 2}, "eat_per_survivor_per_day": 1, "cost_growth": 1.6}, "builds": [{"name": "Bed", "price": 15, "next": 24, "owned": 0, "does": "a bed for one survivor (camp starts with 3 beds for 4 people)"}, {"name": "Barricade", "price": 20, "next": 32, "owned": 0, "does": "holds a wall section"}, {"name": "Farm", "price": 40, "next": 64, "owned": 0, "does": "+6 food a day"}, {"name": "Watchtower", "price": 120, "next": 192, "owned": 0, "does": "spots hordes early"}, {"name": "Workshop", "price": 250, "next": 400, "owned": 0, "does": "unlocks bigger builds"}, {"name": "Generator", "price": 700, "next": 1120, "owned": 0, "does": "lights and electric fence"}, {"name": "Radio tower", "price": 3000, "next": 4800, "owned": 0, "does": "finds other survivors"}], "goal": {"have": 0, "need": 5, "what": "followers tonight"}, "log": [], "updated": "15 December 2026"};
+const D = {"day": 1, "survivors": 4, "followers": 0, "scrap": 0, "food": 6, "beds": 3, "eat": 1, "rules": {"scrap": {"follower": 5, "like": 3, "comment": 5}, "food": {"follower": 2}, "eat_per_survivor_per_day": 1, "cost_growth": 1.6}, "builds": [{"name": "Bed", "price": 15, "next": 24, "owned": 0, "does": "a bed for one survivor (camp starts with 3 beds for 4 people)"}, {"name": "Barricade", "price": 20, "next": 32, "owned": 0, "does": "holds a wall section"}, {"name": "Farm", "price": 40, "next": 64, "owned": 0, "does": "+6 food a day"}, {"name": "Watchtower", "price": 120, "next": 192, "owned": 0, "does": "spots hordes early"}, {"name": "Workshop", "price": 250, "next": 400, "owned": 0, "does": "unlocks bigger builds"}, {"name": "Generator", "price": 700, "next": 1120, "owned": 0, "does": "lights and electric fence"}, {"name": "Radio tower", "price": 3000, "next": 4800, "owned": 0, "does": "finds other survivors"}], "goal": {"have": 0, "need": 5, "what": "followers tonight"}, "horde": {"day": 6, "in": 5, "need": 60, "have": 0, "by": [{"name": "Barricade", "pts": 10, "price": 20}, {"name": "Watchtower", "pts": 25, "price": 120}, {"name": "Generator", "pts": 40, "price": 700}]}, "log": [], "updated": "15 December 2026"};
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const n = x => Number(x).toLocaleString('en-US');
@@ -119,6 +138,11 @@ $('builds').innerHTML = D.builds.map(b => { const k = Math.min(1, D.scrap / b.pr
   <div class="bar"><i style="width:${k * 100}%"></i></div><div class="meta"><span>${ok ? 'Affordable now' : n(D.scrap) + ' / ' + n(b.price) + ' scrap'}</span><span>Built: ${n(b.owned)} · next ${n(b.next)}</span></div></div>`; }).join('');
 const log = D.log.length ? D.log : [{ day: D.day, text: 'The fence broke at sunset. Four survivors made it into the gym with 0 scrap, 6 food and 3 beds. Nothing built yet.' }];
 $('log').innerHTML = log.slice().reverse().map(e => `<li><b>Day ${esc(e.day)}</b>${esc(e.text)}</li>`).join('');
+const H = D.horde;
+$('hdn').firstChild.textContent = H.in; $('hdl').textContent = H.in === 1 ? 'day until the horde' : 'days until the horde';
+$('hdt').textContent = `Hundreds of them are heading for the school. They hit on day ${H.day}. We need defences up before then, or the gym falls.`;
+$('hdv').textContent = `${n(H.have)} / ${n(H.need)}`; $('hdb').style.width = Math.min(100, H.have / H.need * 100) + '%';
+$('hdd').innerHTML = H.by.map(b => `<span>${esc(b.name)} +${esc(b.pts)} defence · ${n(b.price)} scrap</span>`).join('');
 $('upd').textContent = D.updated;
 }
 </script>
